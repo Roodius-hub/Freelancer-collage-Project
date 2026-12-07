@@ -3,10 +3,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+
 import {
-  Briefcase,
-  HomeIcon,
   Upload,
   MessageCircle,
   ChevronRight,
@@ -188,31 +186,6 @@ export function Navbar() {
               My Posted Jobs
             </button>
           )}
-          {/* HOME */}
-          {/* <button
-            type="button"
-            onClick={() => router.push("/")}
-            className="flex items-center gap-2 rounded-lg
-              border border-[#2a2a2a] bg-[#1a1a1a]
-              px-4 py-2 text-xs text-white transition
-              hover:bg-[#6366F1]"
-          >
-            <HomeIcon className="size-4" />
-            Home
-          </button> */}
-
-          {/* JOBS */}
-          {/* <button
-            type="button"
-            onClick={() => router.push("/jobs")}
-            className="flex items-center gap-2 rounded-lg
-              border border-[#2a2a2a] bg-[#1a1a1a]
-              px-4 py-2 text-xs text-white transition
-              hover:bg-[#6366F1]"
-          >
-            <Briefcase className="size-4" />
-            Jobs
-          </button> */}
 
           {/* MESSAGES DROPDOWN */}
           <div className="relative" ref={dropdownRef}>

@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+   distDir: ".next",  
      turbopack: {
     root: "/home/roodius/Home/colosseum-Frontier",
     },
