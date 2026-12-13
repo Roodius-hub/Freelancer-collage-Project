@@ -1,23 +1,14 @@
-FROM node:18-alpine
+
+FROM oven/bun:1.3.5 AS builder
 
 WORKDIR /app
 
-# Copy root config
-COPY package.json package-lock.json turbo.json tsconfig.json ./
+COPY out/backend/json/ ./
 
-# Copy needed code
-COPY apps/api ./apps/api
-COPY packages ./packages
+RUN bun install --frozen-lockfile
 
-# Install deps
-RUN npm install
+COPY out/backend/full/ ./
 
-# Move into API
-WORKDIR /app/apps/api
+ENV NODE_ENV=production
 
-# Build (if needed)
-RUN npm run build || true
-
-EXPOSE 3001
-
-CMD ["npm", "run", "dev"]
+CMD ["bun", "run", "apps/backend/index.ts"]

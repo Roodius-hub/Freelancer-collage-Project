@@ -16,7 +16,7 @@ import { useWebSocket } from "@/context/WebSocketContext";
 import Logosvg from "@/public/logo";
 import UserMenu from "@/lib/Usermenu";
 import api from "@/lib/axios";
-import { Conversation } from "@/types/chat";
+import { Conversation } from "@/types/chat  ";
 import { NotificationButton } from "../notifications/NotificationButton";
 
 export function Navbar() {
