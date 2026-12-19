@@ -1,13 +1,12 @@
-
 FROM oven/bun:1.3.5 AS builder
 
 WORKDIR /app
 
-COPY out/backend/json/ ./
+COPY out/json/ ./
 
 RUN bun install --frozen-lockfile
 
-COPY out/backend/full/ ./
+COPY out/full/ ./
 
 ENV NODE_ENV=production
 

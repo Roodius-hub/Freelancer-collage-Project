@@ -5,5 +5,9 @@
             "envManager": "ms-python.python:venv",
             "packageManager": "ms-python.python:pip"
         }
-    ]
+    ],
+    "editor.fontFamily": "Menlo",
+    "editor.fontSize": 17,
+    "editor.fontWeight": "normal",
+    "editor.fontVariations": false
 }
