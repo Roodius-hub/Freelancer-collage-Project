@@ -407,7 +407,7 @@ export default function Dashboard() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#09090b] p-10 text-center text-zinc-400">
+            <div className="min-h-screen bg-[#09090b] px-4 py-10 text-center text-zinc-400">
                 Loading dashboard...
             </div>
         );
@@ -415,7 +415,7 @@ export default function Dashboard() {
 
     if (!user) {
         return (
-            <div className="min-h-screen bg-[#09090b] p-10 text-center text-red-400">
+            <div className="min-h-screen bg-[#09090b] px-4 py-10 text-center text-red-400">
                 Unable to load user profile.
             </div>
         );
@@ -453,17 +453,17 @@ export default function Dashboard() {
     // --------------------------------
 
     return (
-        <main className="min-h-screen bg-[#09090b] px-5 py-10 text-white sm:px-8">
-            <div className="mx-auto max-w-6xl space-y-8">
+        <main className="min-h-screen bg-[#09090b] px-3 py-6 text-white sm:px-6 sm:py-10 lg:px-8">
+            <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8">
 
                 {/* Heading */}
 
                 <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-emerald-400">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-emerald-400 sm:text-xs sm:tracking-[0.2em]">
                         Colosseum Space / Workspace
                     </p>
 
-                    <h1 className="mt-2 text-3xl font-semibold">
+                    <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">
                         Dashboard
                     </h1>
 
@@ -474,16 +474,16 @@ export default function Dashboard() {
 
                 {/* Profile Header */}
 
-                <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6 sm:p-8">
-                    <div className="flex flex-wrap items-center gap-5">
+                <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-8">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                         {user.picture ? (
                             <img
                                 src={user.picture}
                                 alt="Profile"
-                                className="h-20 w-20 rounded-full object-cover"
+                                className="h-16 w-16 rounded-full object-cover sm:h-20 sm:w-20"
                             />
                         ) : (
-                            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-zinc-800">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-zinc-800 sm:h-20 sm:w-20">
                                 <UserRound
                                     size={32}
                                     className="text-zinc-400"
@@ -492,12 +492,12 @@ export default function Dashboard() {
                         )}
 
                         <div className="min-w-0 flex-1">
-                            <h2 className="text-xl font-semibold">
+                            <h2 className="break-words text-lg font-semibold sm:text-xl">
                                 {user.name || "Unnamed user"}
                             </h2>
 
                             <div className="mt-1 flex flex-wrap items-center gap-2">
-                                <p className="text-sm text-zinc-400">
+                                <p className="break-all text-sm text-zinc-400">
                                     {user.email}
                                 </p>
 
@@ -524,14 +524,14 @@ export default function Dashboard() {
 
                 {/* Statistics */}
 
-                <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                     {stats.map((stat) => {
                         const Icon = stat.icon;
 
                         return (
                             <div
                                 key={stat.label}
-                                className="rounded-2xl border border-white/[0.07] bg-[#111113] p-5"
+                                className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-5"
                             >
                                 <div className="flex items-center justify-between">
                                     <p className="text-sm text-zinc-500">
@@ -544,7 +544,7 @@ export default function Dashboard() {
                                     />
                                 </div>
 
-                                <p className="mt-4 text-3xl font-semibold">
+                                <p className="mt-3 text-2xl font-semibold sm:mt-4 sm:text-3xl">
                                     {stat.value}
                                 </p>
                             </div>
@@ -554,7 +554,7 @@ export default function Dashboard() {
 
                 {/* PERSONAL INFORMATION */}
 
-                <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6 sm:p-8">
+                <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-8">
                     <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 className="text-lg font-semibold">
@@ -726,7 +726,7 @@ export default function Dashboard() {
 
                 {/* ADDRESS */}
 
-                <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6 sm:p-8">
+                <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-8">
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 className="text-lg font-semibold">
@@ -867,7 +867,7 @@ export default function Dashboard() {
 
                 {/* SKILLS */}
 
-                <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6 sm:p-8">
+                <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-8">
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 className="text-lg font-semibold">
@@ -918,7 +918,7 @@ export default function Dashboard() {
                     {/* Add skill */}
 
                     {editingSkills && (
-                        <div className="mb-5 flex gap-2">
+                        <div className="mb-5 flex flex-col gap-2 sm:flex-row">
                             <input
                                 type="text"
                                 value={skillInput}
@@ -938,7 +938,7 @@ export default function Dashboard() {
                             <button
                                 type="button"
                                 onClick={addSkill}
-                                className="rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-black hover:bg-emerald-400"
+                                className="rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-black hover:bg-emerald-400 sm:py-0"
                             >
                                 Add
                             </button>

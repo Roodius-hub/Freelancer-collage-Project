@@ -2,4 +2,46 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+/* 16px stops iOS from zooming the page when a field is focused */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  [data-sonner-toaster] {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+  }
+
+  [data-sonner-toast] {
+    width: 100% !important;
+  }
+}
+
 

@@ -56,12 +56,12 @@ export default function PostJob() {
   };
 
   return (
-    <div className="min-h-screen bg-black px-6 py-10 text-white ">
+    <div className="min-h-screen bg-black px-4 py-6 text-white sm:px-6 sm:py-10">
       <div className="mx-auto max-w-2xl">
 
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-2xl font-semibold">
+          <h1 className="text-xl font-semibold sm:text-2xl">
             Post a Job
           </h1>
 
@@ -105,7 +105,7 @@ export default function PostJob() {
               Budget
             </label>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input
                 label="Minimum (INR)"
                 name="budgetMin"

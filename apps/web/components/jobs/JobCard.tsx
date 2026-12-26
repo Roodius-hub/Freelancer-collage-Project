@@ -79,20 +79,20 @@ export default function JobCard(job: JobCardProps) {
   onClick={() => {
     if (isOpen) router.push(`/apply/${job.id}`);
   }}
-  className={`group relative h-[210px] cursor-pointer  overflow-hidden rounded-2xl border border-transparent 
-    hover:border-[#6366F1] transition !ring-0 bg-[#101012] text-white shadow-sm transition-all  ease-out hover:-translate-y-1  hover:!ring-0 hover:bg-[#151517] hover:shadow-[0_12px_35px_rgba(0,0,0,0.4)] ${
+  className={`group relative h-auto min-h-[200px] cursor-pointer overflow-hidden rounded-2xl border border-transparent 
+    hover:border-[#6366F1] transition !ring-0 bg-[#101012] text-white shadow-sm transition-all ease-out hover:-translate-y-1 hover:!ring-0 hover:bg-[#151517] hover:shadow-[0_12px_35px_rgba(0,0,0,0.4)] ${
     !isOpen ? "cursor-not-allowed opacity-60" : ""
   }`}
 >
       {/* Hover glow */}
       <div className="pointer-events-none absolute -right-16 -top-20 h-40 w-40 rounded-full bg-emerald-500/[0.04] blur-3xl transition-all duration-500 group-hover:bg-emerald-500/[0.12]" />
 
-      <CardContent className="relative flex h-full flex-col justify-between p-5 sm:p-6">
+      <CardContent className="relative flex h-full flex-col justify-between gap-4 p-4 sm:p-5">
 
         {/* Job title and status */}
-        <div className="-mt-5">
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="line-clamp-1 text-base font-semibold tracking-tight text-zinc-100 transition-colors duration-200 group-hover:text-white">
+        <div>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="line-clamp-2 text-base font-semibold tracking-tight text-zinc-100 transition-colors duration-200 group-hover:text-white">
               {job.title}
             </h2>
 
@@ -102,7 +102,7 @@ export default function JobCard(job: JobCardProps) {
           </div>
 
           {/* Budget */}
-          <p className="mt-2 text-sm font-medium tracking-wide text-zinc-400">
+          <p className="mt-2 break-words text-sm font-medium tracking-wide text-zinc-400">
             ₹{job.budgetMin.toLocaleString("en-IN")}
             <span className="mx-1.5 text-zinc-600">–</span>
             ₹{job.budgetMax.toLocaleString("en-IN")}
@@ -110,32 +110,32 @@ export default function JobCard(job: JobCardProps) {
         </div>
 
         {/* Bottom section */}
-        <div className="flex items-end justify-between gap-4 border-t border-zinc-800/80 pt-7">
+        <div className="space-y-3 border-t border-zinc-800/80 pt-4">
 
           {/* Dates */}
           <div className="min-w-0 space-y-2">
-            <div className="grid grid-cols-[100px_1fr] items-center gap-2 text-xs">
+            <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-2 text-xs">
               <span className="text-zinc-500">Deadline</span>
-              <span className="whitespace-nowrap text-zinc-300">
+              <span className="text-zinc-300">
                 {formatDate(job.deadline)}
               </span>
             </div>
-            <div className="grid grid-cols-[100px_1fr] items-center gap-2 text-xs">
+            <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-2 text-xs">
               <span className="text-zinc-500">Job status</span>
               <span className={`font-semibold ${currentStatus.text}`}>
                 {currentStatus.label}
               </span>
             </div>
-            <div className="grid grid-cols-[100px_1fr] items-center gap-2 text-xs">
+            <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-2 text-xs">
               <span className="text-zinc-500">Bidding closes</span>
-              <span className="whitespace-nowrap text-zinc-300">
+              <span className="text-zinc-300">
                 {formatDate(job.biddingEndsAt)}
               </span>
             </div>
           </div>
 
           {/* Action */}
-          <div className="flex shrink-0 items-center gap-1.5 pb-0.5 text-xs font-semibold">
+          <div className="flex items-center justify-end gap-1.5 text-xs font-semibold">
             {Userrole === "FREELANCER" && isOpen ? (
               <button
                 onClick={(e) => {

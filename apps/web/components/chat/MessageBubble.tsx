@@ -19,7 +19,7 @@ export default function MessageBubble({
       isOwnMessage ? "justify-end" : "justify-start"
     }`}>
 
-      <div className={`max-w-[75%] sm:max-w-[65%] ${
+      <div className={`max-w-[88%] sm:max-w-[75%] lg:max-w-[65%] ${
         isOwnMessage ? "items-end" : "items-start"
       } flex flex-col`}>
 

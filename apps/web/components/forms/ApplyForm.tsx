@@ -169,7 +169,7 @@ useEffect(() => {
 
   
 return (
-  <main className="min-h-screen bg-[#09090b] px-4 py-10 text-white sm:px-6">
+  <main className="min-h-screen bg-[#09090b] px-3 py-6 text-white sm:px-6 sm:py-10">
     <div className="mx-auto max-w-6xl">
 
       {/* Main layout */}
@@ -188,7 +188,7 @@ return (
           </button>
 
           {/* JOB DETAILS */}
-          <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6 sm:p-8">
+          <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-8">
 
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-500">
@@ -206,7 +206,7 @@ return (
               </span>
             </div>
 
-            <h1 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h1 className="mt-5 break-words text-xl font-semibold tracking-tight sm:text-3xl">
               {title}
             </h1>
 
@@ -214,7 +214,7 @@ return (
               {description}
             </p>
 
-            <div className="mt-8 grid gap-6 border-t border-white/[0.07] pt-6 sm:grid-cols-3">
+            <div className="mt-8 grid gap-5 border-t border-white/[0.07] pt-6 sm:grid-cols-2 lg:grid-cols-3">
 
               <div>
                 <div className="flex items-center gap-2 text-xs text-zinc-500">
@@ -252,14 +252,14 @@ return (
 
           {/* PROPOSAL FORM */}
           {isOpen ? (
-            <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6 sm:p-8">
+            <section className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-8">
 
               <div className="mb-8">
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-emerald-400">
                   Your application
                 </p>
 
-                <h2 className="mt-3 text-2xl font-semibold">
+                <h2 className="mt-3 text-xl font-semibold sm:text-2xl">
                   Submit your proposal
                 </h2>
 
@@ -351,7 +351,7 @@ return (
               )}
 
               {/* Offer preview */}
-              <div className="mb-6 flex items-center justify-between rounded-xl border border-white/[0.07] bg-black p-4">
+              <div className="mb-6 flex flex-col gap-2 rounded-xl border border-white/[0.07] bg-black p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-xs text-zinc-500">Your offer</p>
                   <p className="mt-1 text-lg font-semibold text-emerald-400">

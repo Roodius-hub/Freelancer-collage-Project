@@ -102,10 +102,11 @@ export function NotificationButton() {
       {/* Notification popover */}
       <div
         className={`
-          absolute right-0 top-full z-50 mt-3
-          w-80 rounded-xl border border-white/10
+          fixed inset-x-3 top-[4.75rem] z-50
+          w-auto rounded-xl border border-white/10
           bg-zinc-950 shadow-xl
           transition-all duration-200
+          sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80
           ${
             isOpen
               ? "visible opacity-100"
@@ -120,7 +121,7 @@ export function NotificationButton() {
           </span>
         </div>
 
-        <div className="max-h-96 overflow-y-auto">
+        <div className="max-h-[min(24rem,60dvh)] overflow-y-auto">
           {bids.length === 0 ? (
             <p className="p-5 text-center text-sm text-zinc-500">
               No notifications yet.

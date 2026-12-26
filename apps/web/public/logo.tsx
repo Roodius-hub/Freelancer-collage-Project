@@ -1,14 +1,14 @@
 export default function Logosvg({className = ""}) {
   return (
-    <div className={`flex items-center gap-3  ${className}`}>
+    <div className={`flex min-w-0 items-center gap-2 sm:gap-3 ${className}`}>
 
       {/* LOGO BLOCK */}
-      <div className="relative w-24 h-20 ">
+      <div className="relative h-12 w-14 shrink-0 sm:h-16 sm:w-20 lg:h-20 lg:w-24">
 
         {/* UFO (BIG + CENTERED) */}
         <svg
           viewBox="0 0 120 70"
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-24"
+          className="absolute top-0 left-1/2 w-14 -translate-x-1/2 sm:w-20 lg:w-24"
         >
           {/* UFO body */}
           <path
@@ -27,7 +27,7 @@ export default function Logosvg({className = ""}) {
         {/*  COLOSSEUM (PERFECTLY CENTERED UNDER BEAM) */}
         <svg
           viewBox="0 0 32 32"
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10"
+          className="absolute bottom-0 left-1/2 w-7 -translate-x-1/2 sm:w-9 lg:w-10"
         >
           <path d="M26.5574 6.73698H5.78781V9.26779H26.5574V6.73698Z" fill="white"/>
           <path d="M24.5038 11.2324H7.83915V13.7632H24.5038V11.2324Z" fill="white"/>
@@ -39,7 +39,7 @@ export default function Logosvg({className = ""}) {
       </div>
 
       {/* TEXT */}
-      <span className="font-semibold text-2xl">
+      <span className="hidden truncate text-base font-semibold sm:inline lg:text-2xl">
         Colosseum Space
       </span>
 

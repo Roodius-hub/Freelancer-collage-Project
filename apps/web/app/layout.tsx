@@ -40,7 +40,7 @@ export default function RootLayout({
       <head>
 
         </head>
-      <body className={`${brassMono.variable} ${geistMono.variable} bg-[black] text-white maxw-7xl`}>
+      <body className={`${brassMono.variable} ${geistMono.variable} min-h-screen overflow-x-hidden bg-black text-white antialiased`}>
         <Providers>
           <WebSocketProvider>
                           {children}

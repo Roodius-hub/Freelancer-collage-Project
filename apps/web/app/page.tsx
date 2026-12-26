@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <div>
       <Navbar/>
-      <div className="pt-10 max-w-6xl mx-auto px-6">
+      <div className="mx-auto max-w-6xl px-3 pt-4 sm:px-6 sm:pt-8">
           <Joblist   />
       </div>
     </div>

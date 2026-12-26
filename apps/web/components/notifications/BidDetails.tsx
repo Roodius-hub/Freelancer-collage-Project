@@ -177,13 +177,13 @@ export default function BidDetails({
  
  
 return (
-  <div className="relative left-1/2 flex h-screen w-screen max-w-none -translate-x-1/2 overflow-hidden">
+  <div className="flex min-h-screen w-full flex-col bg-black lg:h-screen lg:flex-row lg:overflow-hidden">
 
     {/* Left panel - Bid Details */}
-    <div className="min-w-0 flex-1 overflow-y-auto border-r border-white/10 px-8 py-8">
+    <div className="min-w-0 flex-1 overflow-y-auto border-white/10 px-4 py-6 sm:px-6 lg:border-r lg:px-8 lg:py-8">
 
       {/* Header */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/notifications"
           className="flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
@@ -199,15 +199,15 @@ return (
 
       {/* Title */}
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold">Bid Details</h1>
+        <h1 className="text-xl font-semibold sm:text-2xl">Bid Details</h1>
         <p className="mt-1 text-sm text-zinc-400">
           Review freelancer proposal and project details.
         </p>
       </div>
 
       {/* Freelancer information */}
-      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-6">
-        <div className="flex items-center gap-4">
+      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-4 sm:p-6">
+        <div className="flex items-center gap-3 sm:gap-4">
           <Image
             src={bid.freelancer.picture}
             alt={bid.freelancer.name}
@@ -233,7 +233,7 @@ return (
       </section>
 
       {/* Job information */}
-      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-6">
+      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-4 sm:p-6">
         <div className="mb-4 flex items-center gap-2">
           <BriefcaseBusiness size={18} />
           <h2 className="text-base font-semibold">Project Information</h2>
@@ -247,17 +247,17 @@ return (
       </section>
 
       {/* Bid information */}
-      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-6">
+      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-4 sm:p-6">
         <h2 className="mb-4 text-base font-semibold">Bid Information</h2>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
           <div className="rounded-lg bg-white/5 p-5">
             <div className="flex items-center gap-2 text-zinc-400">
               <IndianRupee size={16} />
               <span className="text-sm">Bid Amount</span>
             </div>
 
-            <p className="mt-3 text-2xl font-semibold">
+            <p className="mt-3 break-words text-xl font-semibold sm:text-2xl">
               {new Intl.NumberFormat("en-IN", {
                 style: "currency",
                 currency: "INR",
@@ -272,7 +272,7 @@ return (
               <span className="text-sm">Delivery Time</span>
             </div>
 
-            <p className="mt-3 text-2xl font-semibold">
+            <p className="mt-3 text-xl font-semibold sm:text-2xl">
               {bid.deliveryDays} Days
             </p>
           </div>
@@ -280,7 +280,7 @@ return (
       </section>
 
       {/* Proposal */}
-      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-6">
+      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-4 sm:p-6">
         <h2 className="mb-4 text-base font-semibold">Freelancer Proposal</h2>
 
         <p className="whitespace-pre-wrap break-words text-sm leading-7 text-zinc-300">
@@ -289,7 +289,7 @@ return (
       </section>
 
       {/* Timeline */}
-      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-6">
+      <section className="mb-5 rounded-xl border border-white/10 bg-zinc-900/50 p-4 sm:p-6">
         <h2 className="mb-4 text-base font-semibold">Bid Timeline</h2>
 
         <div className="space-y-5">
@@ -319,11 +319,11 @@ return (
 
       {/* Actions */}
       {status === "PENDING" && (
-        <div className="mb-5 flex justify-end gap-3">
+        <div className="mb-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <button
             disabled={loading}
             onClick={() => updateBidStatus("REJECTED")}
-            className="flex items-center gap-2 rounded-lg border border-red-500/30 px-5 py-2.5 text-sm text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/30 px-5 py-2.5 text-sm text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-50 sm:w-auto"
           >
             <X size={16} />
             Reject Bid
@@ -332,7 +332,7 @@ return (
           <button
             disabled={loading}
             onClick={() => updateBidStatus("ACCEPTED")}
-            className="flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-500 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-500 disabled:opacity-50 sm:w-auto"
           >
             <Check size={16} />
             {loading ? "Updating..." : "Accept Bid"}
@@ -343,18 +343,18 @@ return (
       {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
 
       {bid.status === "ACCEPTED" && (
-        <div className="mb-5 flex items-center gap-3">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <button
             onClick={handleOpenChat}
             disabled={chatLoading}
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
+            className="w-full rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-50 sm:w-auto"
           >
             {chatLoading ? "Opening Chat..." : "Chat"}
           </button>
 
           <button
             onClick={() => handleupdateJobStatus("COMPLETED")}
-            className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-600"
+            className="w-full rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-600 sm:w-auto"
           >
             Mark as Completed
           </button>
@@ -368,7 +368,7 @@ return (
     </div>
 
     {/* Right panel - Freelancer Reviews */}
-    <aside className="w-[380px] shrink-0 overflow-y-auto px-6 py-8">
+    <aside className="w-full shrink-0 border-t border-white/10 px-4 py-6 sm:px-6 lg:w-[380px] lg:overflow-y-auto lg:border-t-0 lg:px-6 lg:py-8">
 
   <div className="sticky top-8">
     <h2 className="mb-1 text-lg font-semibold">
@@ -409,7 +409,7 @@ return (
             className="rounded-xl border border-white/10 bg-zinc-900/70 p-5 transition-all duration-200 hover:border-indigo-500/30 hover:bg-zinc-900"
           >
             {/* Client details */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-500/10 text-indigo-400">
                 <UserRound size={20} />
               </div>

@@ -3,7 +3,7 @@ import ConversationList from "@/components/chat/ConversationList";
 
 export default function ChatPage() {
   return (
-    <main className="mx-auto h-[calc(100vh-80px)] max-w-7xl overflow-hidden rounded-xl border">
+    <main className="h-[100dvh] w-full overflow-hidden bg-[#090D16]">
       <ConversationList />
     </main>
   );

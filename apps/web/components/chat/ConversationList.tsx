@@ -93,16 +93,15 @@ export default function ConversationList() {
 
   return (
     <aside className="flex h-full min-h-0 w-full flex-col
-      overflow-hidden border-r border-white/[0.08]
-      bg-[#080B12] text-white">
+      overflow-hidden bg-[#080B12] text-white">
 
       {/* SIDEBAR HEADER */}
-      <div className="flex h-[76px] shrink-0 items-center
-        border-b border-white/[0.08] bg-[#0D111B] px-5">
+      <div className="flex h-[68px] shrink-0 items-center
+        border-b border-white/[0.08] bg-[#0D111B] px-4 sm:h-[76px] sm:px-5">
 
         <div>
-          <h2 className="text-xl font-semibold tracking-tight
-            text-white">
+          <h2 className="text-lg font-semibold tracking-tight
+            text-white sm:text-xl">
             Messages
           </h2>
 

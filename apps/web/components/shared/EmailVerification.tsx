@@ -160,13 +160,13 @@ export default function EmailVerification() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto rounded-2xl border border-neutral-800 bg-neutral-950 p-8 text-white">
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-neutral-800 bg-neutral-950 p-4 text-white sm:p-8">
       <div className="mb-7 text-center">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-neutral-800 text-2xl">
           ✉
         </div>
 
-        <h2 className="text-2xl font-semibold">
+        <h2 className="text-xl font-semibold sm:text-2xl">
           Verify your email
         </h2>
 
@@ -175,7 +175,7 @@ export default function EmailVerification() {
         </p>
       </div>
 
-      <div className="mb-6 flex justify-center gap-2 sm:gap-3">
+      <div className="mb-6 flex justify-center gap-1.5 sm:gap-3">
         {otp.map((digit, index) => (
           <input
             key={index}
@@ -191,7 +191,7 @@ export default function EmailVerification() {
             onKeyDown={(e) => handleKeyDown(e, index)}
             onPaste={handlePaste}
             aria-label={`OTP digit ${index + 1}`}
-            className="h-12 w-10 rounded-lg border border-neutral-700 bg-neutral-900 text-center text-xl font-semibold outline-none transition focus:border-white sm:h-14 sm:w-12"
+            className="h-11 w-9 rounded-lg border border-neutral-700 bg-neutral-900 text-center text-lg font-semibold outline-none transition focus:border-white sm:h-14 sm:w-12 sm:text-xl"
           />
         ))}
       </div>

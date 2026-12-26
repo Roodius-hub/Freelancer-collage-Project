@@ -14,24 +14,24 @@ export const UserRole = () => {
 
     return (
         <>
-        <div className="flex items-center justify-between">
-            <div className="rounded-md p-4">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+            <div>
                 <button onClick={async () => {
                     const selectedRole = "CLIENT";
                     // setRole(selectedRole as any)
                     document.cookie = `role=${selectedRole}; path=/`;
 
                 }}
-                className="text-gray-300 hover:cursor-pointer hover:border-green-700 text-[11px] hover:text-white flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] text-white hover:bg-[#222] transition"><FaUserCircle />Client</button>
+                className="flex items-center gap-1.5 rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] px-2 py-2 text-[11px] text-white transition hover:cursor-pointer hover:border-green-700 hover:bg-[#222] hover:text-white sm:gap-2 sm:px-3"><FaUserCircle /><span className="hidden min-[380px]:inline">Client</span></button>
             </div>
 
-            <div className="">
+            <div>
                 <button onClick={async () => {
                     const selectedRole = "FREELANCER";
                     // setRole(selectedRole as any);
                     document.cookie = `role=${selectedRole}; path=/`;
                 }}
-                className="text-gray-300 hover:border-green-700 hover:cursor-pointer text-[11px] hover:text-white flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1a1a1a] border border-[#2a2a2a] text-white hover:bg-[#222] transition"><TiCode /> Freelancer </button>
+                className="flex items-center gap-1.5 rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] px-2 py-2 text-[11px] text-white transition hover:cursor-pointer hover:border-green-700 hover:bg-[#222] hover:text-white sm:gap-2 sm:px-3"><TiCode /><span className="hidden min-[380px]:inline">Freelancer</span></button>
             </div>
         </div>
         </>

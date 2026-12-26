@@ -42,16 +42,17 @@ export default function   UserMenu() {
       >
         <img
           src={session.user?.image || "/default.png"}
-          className="w-9 h-9 rounded-full border border-[#2a2a2a]"
+          alt={session.user?.name || "User"}
+          className="h-9 w-9 shrink-0 rounded-full border border-[#2a2a2a] object-cover"
         />
-        <span className="text-white text-sm">
+        <span className="hidden max-w-[8rem] truncate text-sm text-white md:inline">
           {session.user?.name || "User"}
         </span>
       </div>
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 mt-2 w-40 bg-[#111] border border-[#2a2a2a] rounded-lg shadow-lg p-2">
+        <div className="absolute right-0 z-50 mt-2 w-40 rounded-lg border border-[#2a2a2a] bg-[#111] p-2 shadow-lg">
           {/*<button onClick={() => setTimeout(() => {navigate.push("/profile")}, 1000)} className="w-full text-left px-3 py-2 hover:bg-[#222] rounded">
             Profile
           </button>*/}

@@ -42,7 +42,7 @@ function ClientInformation({ client, loading, jobCompleted,
 
   if (loading) {
     return (
-      <aside className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6">
+      <aside className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-6">
         <p className="text-sm text-zinc-500">Loading client...</p>
       </aside>
     );
@@ -50,7 +50,7 @@ function ClientInformation({ client, loading, jobCompleted,
 
   if (!client) {
     return (
-      <aside className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6">
+      <aside className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-6">
         <p className="text-sm text-zinc-500">
           Client information unavailable.
         </p>
@@ -78,7 +78,7 @@ function ClientInformation({ client, loading, jobCompleted,
   );
 
   return (
-    <aside className="rounded-2xl border border-white/[0.07] bg-[#111113] p-6">
+    <aside className="rounded-2xl border border-white/[0.07] bg-[#111113] p-4 sm:p-6">
 
       {/* Heading */}
       <h2 className="text-lg font-semibold text-white">

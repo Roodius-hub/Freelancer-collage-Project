@@ -157,7 +157,7 @@ export default function MyPostedJobBids() {
 
     if (bids.length === 0) {
         return (
-            <div className="rounded-xl border border-white/10 bg-zinc-900/50 px-6 py-16 text-center">
+            <div className="rounded-xl border border-white/10 bg-zinc-900/50 px-4 py-12 text-center sm:px-6 sm:py-16">
                 <UserRound className="mx-auto mb-4 size-10 text-zinc-600" />
 
                 <h3 className="text-lg font-semibold text-white">
@@ -182,7 +182,7 @@ export default function MyPostedJobBids() {
                 <div className="flex flex-wrap gap-2">
                     <button
                         onClick={() => setSortOption("best")}
-                        className={`rounded-lg px-4 py-2 text-xs transition ${sortOption === "best"
+                        className={`flex-1 rounded-lg px-3 py-2 text-center text-xs transition sm:flex-none sm:px-4 ${sortOption === "best"
                                 ? "bg-indigo-500 text-white"
                                 : "border border-white/10 text-zinc-400 hover:bg-white/5"
                             }`}
@@ -192,7 +192,7 @@ export default function MyPostedJobBids() {
 
                     <button
                         onClick={() => setSortOption("experienced")}
-                        className={`rounded-lg px-4 py-2 text-xs transition ${sortOption === "experienced"
+                        className={`flex-1 rounded-lg px-3 py-2 text-center text-xs transition sm:flex-none sm:px-4 ${sortOption === "experienced"
                                 ? "bg-indigo-500 text-white"
                                 : "border border-white/10 text-zinc-400 hover:bg-white/5"
                             }`}
@@ -202,7 +202,7 @@ export default function MyPostedJobBids() {
 
                     <button
                         onClick={() => setSortOption("proposal")}
-                        className={`rounded-lg px-4 py-2 text-xs transition ${sortOption === "proposal"
+                        className={`flex-1 rounded-lg px-3 py-2 text-center text-xs transition sm:flex-none sm:px-4 ${sortOption === "proposal"
                                 ? "bg-indigo-500 text-white"
                                 : "border border-white/10 text-zinc-400 hover:bg-white/5"
                             }`}
@@ -216,7 +216,7 @@ export default function MyPostedJobBids() {
             {sortedBids.map((bid) => (
                 <div
                     key={bid.id}
-                    className="rounded-xl border border-white/10 bg-[#111318] p-6 transition hover:border-white/20"
+                    className="rounded-xl border border-white/10 bg-[#111318] p-4 transition hover:border-white/20 sm:p-6"
                 >
                     {evaluations.length > 0 &&
   (() => {
@@ -228,7 +228,7 @@ export default function MyPostedJobBids() {
 
     return (
       <div className="mb-5 rounded-lg border border-indigo-500/20 bg-indigo-500/5 p-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="font-semibold text-indigo-300">
             AI Proposal Evaluation
           </h4>
@@ -271,8 +271,8 @@ export default function MyPostedJobBids() {
     );
   })()}
                     {/* Freelancer details */}
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex items-center gap-3">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                        <div className="flex min-w-0 items-center gap-3">
                             <div className="flex size-12 items-center justify-center overflow-hidden rounded-full bg-indigo-500/10 text-indigo-400">
                                 {bid.freelancer.picture ? (
                                     <img
@@ -286,11 +286,11 @@ export default function MyPostedJobBids() {
                             </div>
 
                             <div>
-                                <h3 className="font-semibold text-white">
+                                <h3 className="truncate font-semibold text-white">
                                     {bid.freelancer.name}
                                 </h3>
 
-                                <div className="mt-1 flex items-center gap-2 text-xs text-zinc-400">
+                                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                                     {bid.freelancer.rating !== undefined && (
                                         <span className="flex items-center gap-1">
                                             <Star className="size-3 fill-amber-400 text-amber-400" />
@@ -308,13 +308,13 @@ export default function MyPostedJobBids() {
                             </div>
                         </div>
 
-                        <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs text-blue-400">
+                        <span className="w-fit rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs text-blue-400">
                             {bid.status}
                         </span>
                     </div>
 
                     {/* Bid information */}
-                    <div className="mt-5 flex flex-wrap gap-6 border-y border-white/[0.08] py-4">
+                    <div className="mt-5 flex flex-col gap-3 border-y border-white/[0.08] py-4 sm:flex-row sm:flex-wrap sm:gap-6">
                         <div className="flex items-center gap-2 text-sm text-zinc-300">
                             <IndianRupee className="size-4 text-zinc-500" />
                             {bid.amount}
@@ -338,12 +338,12 @@ export default function MyPostedJobBids() {
                     </div>
 
                     {/* Actions */}
-                    <div className="mt-5 flex justify-end">
+                    <div className="mt-5 flex justify-stretch sm:justify-end">
                         <button
                             onClick={() =>
                                 router.push(`/freelancer/${bid.freelancer.id}`)
                             }
-                            className="rounded-lg border border-white/10 px-4 py-2 text-sm text-white transition hover:bg-white/10"
+                            className="w-full rounded-lg border border-white/10 px-4 py-2 text-sm text-white transition hover:bg-white/10 sm:w-auto"
                         >
                             View Freelancer
                         </button>
@@ -354,7 +354,7 @@ export default function MyPostedJobBids() {
   <button
     onClick={handleEvaluateProposals}
     disabled={evaluating || bids.length === 0}
-    className="flex items-center gap-2 rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
+    className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
   >
     {evaluating ? (
       <>

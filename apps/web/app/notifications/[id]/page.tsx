@@ -32,14 +32,11 @@ export default  function NotificationDetails({
   }, [])
     console.log("bids_data", bids_data);
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <h1 className="text-2xl font-semibold">
-        Notification Details
-      </h1>
+    <main className="min-h-screen bg-black text-white">
       {bids_data ? (
             <BidDetails bid={bids_data} />
           ) : (
-            <p className="mt-4 text-zinc-400">Loading bid details...</p>
+            <p className="px-4 py-10 text-center text-zinc-400">Loading bid details...</p>
           )}
     </main>
   );

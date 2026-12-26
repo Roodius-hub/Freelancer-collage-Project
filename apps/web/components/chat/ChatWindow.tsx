@@ -2,6 +2,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import api from "@/lib/axios";
 import { ChatMessage, Conversation } from "@/Types/chat";
 import { useWebSocket } from "@/context/WebSocketContext";
@@ -145,11 +147,20 @@ export default function ChatWindow({
 
       {/* HEADER */}
       <header className="relative z-10 flex shrink-0 items-center
-        gap-4 border-b border-white/[0.07]
-        bg-[#101725] px-5 py-4">
+        gap-3 border-b border-white/[0.07]
+        bg-[#101725] px-3 py-3 sm:gap-4 sm:px-5 sm:py-4">
+
+        <Link
+          href="/chat"
+          aria-label="Back to conversations"
+          className="flex h-9 w-9 shrink-0 items-center justify-center
+            rounded-full border border-white/10 text-slate-300 md:hidden"
+        >
+          <ArrowLeft className="size-4" />
+        </Link>
 
         {/* Profile */}
-        <div className="relative h-12 w-12 shrink-0">
+        <div className="relative h-10 w-10 shrink-0 sm:h-12 sm:w-12">
           <div className="flex h-full w-full items-center
             justify-center overflow-hidden rounded-full
             border border-white/10 bg-blue-600
@@ -187,10 +198,10 @@ export default function ChatWindow({
         <button
           type="button"
           title="More options"
-          className="flex h-10 w-10 shrink-0 items-center
+          className="flex h-9 w-9 shrink-0 items-center
             justify-center rounded-full border border-white/10
             bg-white/[0.04] text-lg text-slate-400
-            transition hover:bg-white/10 hover:text-white"
+            transition hover:bg-white/10 hover:text-white sm:h-10 sm:w-10"
         >
           ⋯
         </button>
@@ -198,7 +209,7 @@ export default function ChatWindow({
 
       {/* MESSAGES AREA */}
       <main className="relative min-h-0 flex-1 overflow-y-auto
-        bg-[#090D16] px-4 py-6 sm:px-6">
+        bg-[#090D16] px-3 py-4 sm:px-6 sm:py-6">
 
         <div className="relative z-10 mx-auto flex
           min-h-full max-w-4xl flex-col">
@@ -259,8 +270,8 @@ export default function ChatWindow({
                         : "justify-start"
                     }`}
                   >
-                    <div className={`flex max-w-[85%] flex-col
-                      sm:max-w-[70%] ${
+                    <div className={`flex max-w-[88%] flex-col
+                      sm:max-w-[75%] lg:max-w-[70%] ${
                         isOwnMessage
                           ? "items-end"
                           : "items-start"
@@ -317,17 +328,17 @@ export default function ChatWindow({
       {/* MESSAGE COMPOSER */}
       <footer className="relative z-10 shrink-0
         border-t border-white/[0.07] bg-[#101725]
-        px-4 py-4 sm:px-6">
+        px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
 
         <form
           onSubmit={handleSendMessage}
           className="mx-auto max-w-4xl"
         >
-          <div className="flex items-center gap-3
+          <div className="flex items-center gap-2
             rounded-2xl border border-white/[0.09]
-            bg-[#182233] p-2 transition
+            bg-[#182233] p-1.5 transition
             focus-within:border-blue-500/50
-            focus-within:ring-2 focus-within:ring-blue-500/10">
+            focus-within:ring-2 focus-within:ring-blue-500/10 sm:gap-3 sm:p-2">
 
             <input
               type="text"
@@ -344,23 +355,24 @@ export default function ChatWindow({
             <button
               type="submit"
               disabled={!text.trim() || sending}
+              aria-label="Send message"
               className="flex shrink-0 items-center gap-2
-                rounded-xl bg-blue-600 px-5 py-3
+                rounded-xl bg-blue-600 px-3 py-2.5
                 text-sm font-semibold text-white
                 transition hover:bg-blue-500
                 disabled:cursor-not-allowed
-                disabled:bg-slate-700 disabled:text-slate-400"
+                disabled:bg-slate-700 disabled:text-slate-400 sm:px-5 sm:py-3"
             >
               {sending ? (
                 <>
                   <span className="h-4 w-4 animate-spin
                     rounded-full border-2 border-white/30
                     border-t-white" />
-                  Sending
+                  <span className="hidden sm:inline">Sending</span>
                 </>
               ) : (
                 <>
-                  Send
+                  <span className="hidden sm:inline">Send</span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"

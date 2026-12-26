@@ -144,32 +144,33 @@ export function Navbar() {
   if (status === "loading") return null;
 
   return (
-    <nav className="bgfixed top-0 left-0 w-full z-50 bg-black border-b border-[#1f1f1f]">
-      <div className="max-w-[1400px] mx-auto flex items-center justify-between p-[0.5]">
+    <nav className="sticky top-0 left-0 z-50 w-full border-b border-[#1f1f1f] bg-black">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-2 sm:px-4">
 
         {/* LOGO */}
         <div
-          className="flex cursor-pointer items-center"
+          className="flex min-w-0 cursor-pointer items-center"
           onClick={() => router.push("/")}
         >
-          <Logosvg className="scale-75" />
+          <Logosvg />
         </div>
 
         {/* RIGHT SECTION */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:gap-3">
 
           {/* POST JOB */}
           {userRole === "CLIENT" && (
             <button
               type="button"
               onClick={() => router.push("/postjob")}
+              aria-label="Post Job"
               className="flex items-center gap-2 rounded-lg
                 border border-[#2a2a2a] bg-[#1a1a1a]
-                px-4 py-2 text-xs text-white transition
-                hover:bg-[#6366F1]"
+                px-2.5 py-2 text-xs text-white transition
+                hover:bg-[#6366F1] sm:px-4"
             >
               <Upload className="size-4" />
-              Post Job
+              <span className="hidden md:inline">Post Job</span>
             </button>
           )}
           {/* MY POSTED JOBS */}
@@ -177,13 +178,14 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => router.push("/client/jobs")}
+              aria-label="My Posted Jobs"
               className="flex items-center gap-2 rounded-lg
       border border-[#2a2a2a] bg-[#1a1a1a]
-      px-4 py-2 text-xs text-white transition
-      hover:bg-[#6366F1]"
+      px-2.5 py-2 text-xs text-white transition
+      hover:bg-[#6366F1] sm:px-4"
             >
               <FolderKanban className="size-4" />
-              My Posted Jobs
+              <span className="hidden lg:inline">My Posted Jobs</span>
             </button>
           )}
 
@@ -196,16 +198,17 @@ export function Navbar() {
                 setShowMessages((previous) => !previous);
                 if (!showMessages) fetchConversations();
               }}
+              aria-label="Messages"
               className={`relative flex items-center gap-2
-                rounded-lg border px-4 py-2 text-xs
-                transition ${showMessages
+                rounded-lg border px-2.5 py-2 text-xs
+                transition sm:px-4 ${showMessages
                   ? "border-blue-500/40 bg-blue-600/20 text-blue-400"
                   : "border-[#2a2a2a] bg-[#1a1a1a] text-white hover:bg-[#262626]"
                 }`}
             >
 
               <MessageCircle className="size-4" />
-              Messages
+              <span className="hidden sm:inline">Messages</span>
               {isConnected ? (
                 <span className="h-2 w-2 rounded-full bg-green-500" />
               ) : (
@@ -223,10 +226,11 @@ export function Navbar() {
 
             {/* DROPDOWN */}
             {showMessages && (
-              <div className="absolute right-0 top-full z-[100]
-                mt-3 w-[360px] overflow-hidden rounded-xl
-                border border-white/10 bg-[#0D111B]
-                shadow-2xl shadow-black/50">
+              <div className="fixed inset-x-3 top-[4.75rem] z-[100]
+                overflow-hidden rounded-xl border border-white/10
+                bg-[#0D111B] shadow-2xl shadow-black/50
+                sm:absolute sm:inset-x-auto sm:right-0 sm:top-full
+                sm:mt-3 sm:w-[360px]">
 
                 {/* Dropdown Header */}
                 <div className="flex items-center justify-between
@@ -253,7 +257,7 @@ export function Navbar() {
                 </div>
 
                 {/* Conversations */}
-                <div className="max-h-[380px] overflow-y-auto p-2">
+                <div className="max-h-[min(380px,60dvh)] overflow-y-auto p-2">
 
                   {loadingMessages ? (
                     <div className="flex h-32 items-center

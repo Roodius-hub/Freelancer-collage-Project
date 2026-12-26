@@ -13,11 +13,11 @@ export default function AuthButton(){
     const { data:session, status } = useSession();
     // const [open, setOpen] = useState(false);
     if(!session) {
-        return <div className="gap-2 flex items-center justify-center">
+        return <div className="flex items-center justify-center gap-1.5 sm:gap-2">
     <button onClick={() => {
-        signIn("google", {callbackUrl:'/'})}} className="bg-[#a026da] p-3 pl-8 pr-8 rounded-lg"> <FcGoogle/> </button>
+        signIn("google", {callbackUrl:'/'})}} aria-label="Sign in with Google" className="rounded-lg bg-[#a026da] px-3 py-2 sm:px-6 sm:py-3"> <FcGoogle/> </button>
     <button onClick={() => { 
-        signIn("github" , {callbackUrl:'/', role})}} className="bg-[#0a85a7] p-3 pl-8 pr-8 rounded-lg"> <FaGithub/> </button>
+        signIn("github" , {callbackUrl:'/', role})}} aria-label="Sign in with GitHub" className="rounded-lg bg-[#0a85a7] px-3 py-2 text-white sm:px-6 sm:py-3"> <FaGithub/> </button>
     </div>
     }
 }
