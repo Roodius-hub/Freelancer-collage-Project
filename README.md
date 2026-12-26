@@ -1,43 +1,34 @@
-###
-Objectives of the Project
-The main objective of this project is to develop a Real-Time Freelance Marketplace System that connects clients and freelancers through a secure and interactive web platform.
-Main Features
+
+### Objectives of the Project
+# The main objective of this project is to develop a Real-Time Freelance Marketplace System that connects clients and freelancers through a secure and interactive web platform.
+
+## Main Features
 
 
-Job posting and bidding system
+1. Job posting and bidding system
 
+2. Real-time bidding using WebSockets
 
-Real-time bidding using WebSockets
+3. Smart freelancer matching system
 
+4. Secure authentication with NextAuth and JWT
 
-Smart freelancer matching system
+5. Real-time chat between clients and freelancers
 
+6. Project tracking dashboard
 
-Secure authentication with NextAuth and JWT
+7. Review and rating system
 
+8. Admin panel for platform management
 
-Real-time chat between clients and freelancers
-
-
-Project tracking dashboard
-
-
-Review and rating system
-
-
-Admin panel for platform management
-
-
-Scalable, secure, and user-friendly design
+9. Scalable, secure, and user-friendly design
 
 
 ## Project Setup
 
 Follow the steps below to set up and run the project locally.
 
-Prerequisites
-
-Make sure the following tools are installed on your system:
+# Prerequisites : Make sure the following tools are installed on your system:
 
 Node.js ,
 npm or yarn or bun ,
