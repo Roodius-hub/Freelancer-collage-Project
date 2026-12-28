@@ -2,12 +2,23 @@ FROM oven/bun:1.3.5 AS builder
 
 WORKDIR /app
 
-COPY out/json/ ./
+COPY out/backend/json/ ./
 
 RUN bun install --frozen-lockfile
 
-COPY out/full/ ./
+COPY out/backend/full/ ./
 
 ENV NODE_ENV=production
+
+# Generate Prisma Client
+WORKDIR /app/packages/db
+
+RUN bunx prisma generate
+
+# Start backend
+WORKDIR /app
+
+
+EXPOSE 3000
 
 CMD ["bun", "run", "apps/backend/index.ts"]
