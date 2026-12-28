@@ -71,6 +71,6 @@ jobs:
             docker run -d \
               --name freelancer-backend \
               --restart unless-stopped \
-              --env-file /opt/freelancer/backend.env \
-              -p 3000:3002 \
+              --env-file /opt/freelancer/.env \
+              -p 3001:3001 \
               ${{ secrets.DOCKERHUB_USERNAME }}/freelancer-backend:latest
