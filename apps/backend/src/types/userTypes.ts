@@ -13,6 +13,7 @@ declare module "express-serve-static-core" {
         user?: {
             id : string;
             email?: string;
+            role?: "CLIENT" | "FREELANCER";
         }
     }
 }
@@ -20,6 +21,6 @@ declare module "express-serve-static-core" {
 declare module "next-auth/jwt" {
   interface JWT {
     id: string;
-    role: string;
+    role?: "CLIENT" | "FREELANCER";
   }
 }

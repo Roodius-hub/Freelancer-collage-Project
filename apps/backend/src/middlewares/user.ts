@@ -14,6 +14,14 @@ env.config();
 
 // middleware
 export const    checkUserExisi = async (req:Request,res:Response,next:NextFunction) => {
+    console.log("Cookie header:", req.headers.cookie);
+
+const token = await getToken({
+    req,
+    secret: process.env.NEXTAUTH_SECRET!,
+});
+
+console.log("Decoded token:", token);
      try {
         const token = await getToken({
             req,
@@ -30,8 +38,8 @@ export const    checkUserExisi = async (req:Request,res:Response,next:NextFuncti
 
         req.user = {
             id: token.uid as string,
-            email: token.email,
-             role: token.role,
+            email: token.email ?? undefined,
+            role: token.role as "CLIENT" | "FREELANCER" | undefined,
         };
 
         next();
