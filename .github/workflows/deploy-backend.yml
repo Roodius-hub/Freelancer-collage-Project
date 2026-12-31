@@ -38,6 +38,16 @@ jobs:
       - name: Prune backend workspace
         run: bunx turbo prune @repo/backend --docker --out-dir=out/backend
 
+      - name: Create database CA certificates
+        env:
+          DATABASE_CA_CERT: ${{ secrets.DATABASE_CA_CERT }}
+        run: |
+          mkdir -p out/backend/full/packages/db/certs
+          mkdir -p out/backend/full/apps/backend/certs
+
+          printf '%s\n' "$DATABASE_CA_CERT" > out/backend/full/packages/db/certs/ca.pem
+          printf '%s\n' "$DATABASE_CA_CERT" > out/backend/full/apps/backend/certs/ca.pem
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
