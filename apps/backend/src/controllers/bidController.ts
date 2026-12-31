@@ -15,7 +15,7 @@ export const placeBid = async (req: Request, res: Response) => {
     const jobid = req.params.jobId as string;      // someone jobid
     const { amount, proposal, deliveryDays } = req.body;  // make it default 
 
-    console.log("bid data: ",amount,proposal,deliveryDays);
+    // console.log("bid data: ",amount,proposal,deliveryDays);
 
     if (!jobid) {
         return res.status(401).json({
@@ -59,7 +59,7 @@ export const placeBid = async (req: Request, res: Response) => {
                 proposal: proposal,
             }, // Data to use if record does not exist
         })
-        console.log(response, "bid created");
+        // console.log(response, "bid created");
         return res.status(200).json({
             "message": "Bid created successfully"
         })
@@ -140,7 +140,7 @@ export const getNotifications = async (req: Request, res: Response) => {
         },
       });
       
-      console.log("FREELANCER BID NOTIFICATIONS:", notifications);
+      // console.log("FREELANCER BID NOTIFICATIONS:", notifications);
     } else {
       return res.status(403).json({
         message: "Invalid user role",
@@ -167,9 +167,9 @@ export const getSpeceficBids = async (req: Request, res: Response) => {
     const role = req.user?.role;
     const { bidId } = req.params;
 
-    console.log("REQUESTED BID ID:", bidId);
-    console.log("CURRENT USER:", currentUserId);
-    console.log("CURRENT ROLE:", role);
+    // console.log("REQUESTED BID ID:", bidId);
+    // console.log("CURRENT USER:", currentUserId);
+    // console.log("CURRENT ROLE:", role);
 
     if (!currentUserId) {
       return res.status(401).json({
