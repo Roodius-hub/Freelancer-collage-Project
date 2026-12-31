@@ -25,7 +25,7 @@ interface ClientInformationProps {
   }) => Promise<void>;
 }
 
-function ClientInformation({ client, loading, jobCompleted,
+function ClientInformation({ client, loading , jobCompleted,
  alreadyReviewed,
  onSubmitReview, }: ClientInformationProps) {
 

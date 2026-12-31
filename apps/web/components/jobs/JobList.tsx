@@ -13,7 +13,7 @@ export default function Joblist() {
     useEffect(() => {
       const getJobs = async () => {
         try {
-          const response = await axios.get("http://localhost:3001/jobs/alljobs");
+          const response = await axios.get("https://api.colosseumspace.online/jobs/alljobs");
           console.log(response.data);
           SetJobs(response.data.jobs);
         } catch (err) {

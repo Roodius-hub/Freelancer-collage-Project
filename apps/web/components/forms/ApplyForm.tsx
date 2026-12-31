@@ -404,6 +404,9 @@ return (
         {/* RIGHT SIDE: CLIENT INFORMATION */}
         <div className="lg:sticky lg:top-8">
           <ClientInformation
+             onSubmitReview={submitReview}
+          jobCompleted={true}
+          alreadyReviewed={false}
             client={client}
             loading={clientLoading}
           />
@@ -415,3 +418,10 @@ return (
 );
 
 }
+
+const submitReview = async (data: {
+  rating: number;
+  comment: string;
+}): Promise<void> => {
+  await axios.post("/api/reviews", data);
+};
