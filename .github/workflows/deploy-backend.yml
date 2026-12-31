@@ -63,6 +63,7 @@ jobs:
           context: .
           file: docker/dockerfile.api
           push: true
+          no-cache: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/freelancer-backend:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/freelancer-backend:${{ github.sha }}
