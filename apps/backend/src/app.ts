@@ -13,7 +13,7 @@ export const app = express();
 
 app.use(express.json());
 app.use(cors({
-  origin: ["https://colosseumspace.online",  "https://www.colosseumspace.online"],
+  origin: ["https://colosseumspace.online",  "https://www.colosseumspace.online", "http://localhost:3000"],
   credentials: true
 }));  
 
