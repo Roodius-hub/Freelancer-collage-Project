@@ -75,8 +75,9 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/freelancer-backend:latest
+            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/freelancer-backend:${{ github.sha }}
 
+            docker stop freelancer-backend || true
             docker rm -f freelancer-backend || true
 
             docker run -d \
